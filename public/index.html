@@ -3,272 +3,547 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OMK WEDSITE — สร้างเว็บไซต์</title>
+  <title>Ofirigo — Key System Builder</title>
   <style>
+    :root {
+      --bg: #070b14;
+      --panel: #0f172a;
+      --panel2: #060a12;
+      --line: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent2: #2563eb;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --err: #ef4444;
+    }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
       margin: 0;
       min-height: 100vh;
-      background: #090d16;
-      color: #f3f4f6;
-      display: grid;
-      place-items: center;
+      background: radial-gradient(circle at top, #10203a 0%, var(--bg) 58%);
+      color: var(--text);
       padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
     }
+    .wrap { width: 100%; max-width: 780px; display: grid; gap: 16px; }
     .card {
-      width: 100%;
-      max-width: 680px;
-      background: #111827;
-      border: 1px solid #1f2937;
+      background: var(--panel);
+      border: 1px solid var(--line);
       border-radius: 16px;
-      padding: 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
-    .brand {
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 2px;
-      color: #38bdf8;
-      margin-bottom: 6px;
-    }
-    h1 { margin: 0 0 16px; font-size: 24px; }
-    label { display: block; font-size: 13px; color: #9ca3af; margin: 14px 0 6px; }
-    input[type="text"], input[type="file"], textarea {
+    .brand { font-size: 12px; font-weight: 900; letter-spacing: 2.5px; color: var(--accent); }
+    h1 { margin: 6px 0 14px; font-size: 24px; }
+    h2 { margin: 0 0 10px; font-size: 19px; }
+    .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .row.between { justify-content: space-between; }
+    label { display: block; font-size: 13px; color: var(--muted); margin: 12px 0 6px; }
+    input[type="text"], textarea {
       width: 100%;
-      background: #030712;
-      color: #f9fafb;
-      border: 1px solid #374151;
+      background: var(--panel2);
+      color: var(--text);
+      border: 1px solid #334155;
       border-radius: 10px;
-      padding: 12px;
+      padding: 11px 12px;
       font-size: 14px;
     }
-    textarea {
-      min-height: 200px;
-      resize: vertical;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
+    textarea { min-height: 125px; resize: vertical; font-family: ui-monospace, Menlo, monospace; }
     .btn {
-      width: 100%;
-      margin-top: 14px;
-      padding: 12px 16px;
       border: 0;
       border-radius: 10px;
-      background: #2563eb;
-      color: #fff;
-      font-size: 15px;
+      padding: 11px 16px;
+      font-size: 14px;
       font-weight: 700;
+      color: #fff;
+      background: var(--accent2);
       cursor: pointer;
     }
-    .btn:hover { background: #1d4ed8; }
-    .btn-copy { background: #059669; }
-    .btn-copy:hover { background: #047857; }
-    .box {
-      margin-top: 16px;
-      background: #030712;
-      border: 1px solid #1f2937;
-      border-radius: 12px;
-      padding: 14px;
-      display: none;
+    .btn:hover { filter: brightness(1.08); }
+    .btn-ok { background: #059669; }
+    .btn-ghost { background: #334155; }
+    .btn-full { width: 100%; margin-top: 12px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--panel2);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      cursor: pointer;
     }
-    .box.show { display: block; }
-    .link {
-      display: block;
-      color: #34d399;
-      text-decoration: none;
+    .codebox {
+      background: var(--panel2);
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 12px;
+      font-family: ui-monospace, Menlo, monospace;
+      font-size: 13px;
       word-break: break-all;
-      font-weight: 600;
-      margin-top: 6px;
-    }
-    .badge {
-      display: inline-block;
+      color: #7dd3fc;
       margin-top: 8px;
-      font-size: 12px;
-      color: #93c5fd;
     }
-    .history {
-      margin-top: 20px;
-      border-top: 1px solid #1f2937;
-      padding-top: 14px;
-    }
-    .history-item {
+    .ad-card {
+      background: linear-gradient(135deg, #0b1324, #14223c);
+      border: 1px dashed #38bdf8;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      background: #030712;
-      border: 1px solid #1f2937;
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-top: 8px;
-      font-size: 13px;
     }
-    .history-item a { color: #38bdf8; text-decoration: none; word-break: break-all; }
+    .ad-card a { color: #38bdf8; text-decoration: none; font-weight: 700; word-break: break-all; }
+    .step-box {
+      background: var(--panel2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 10px;
+    }
+    .bar {
+      height: 10px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .bar > i { display: block; height: 100%; width: 0%; background: var(--ok); transition: width 0.08s linear; }
     .err {
-      margin-top: 12px;
+      margin-top: 10px;
       padding: 10px 12px;
       border-radius: 10px;
       background: #450a0a;
-      border: 1px solid #dc2626;
+      border: 1px solid var(--err);
       color: #fca5a5;
       font-size: 13px;
       display: none;
     }
+    .key-out {
+      font-size: 22px;
+      font-weight: 900;
+      color: #4ade80;
+      letter-spacing: 0.5px;
+      margin: 8px 0;
+      word-break: break-all;
+    }
+    .muted { color: var(--muted); font-size: 13px; }
+    .view { display: none; }
+    .view.active { display: block; }
   </style>
 </head>
 <body>
-  <div id="builder" class="card">
-    <div class="brand">OMK WEDSITE</div>
-    <h1>สร้างเว็บไซต์</h1>
+  <div class="wrap">
+    <!-- 1. BUILDER -->
+    <section id="view-builder" class="card view active">
+      <div class="row between">
+        <div>
+          <div class="brand">OFIRIGO</div>
+          <h1>สร้างเว็บไซต์เพื่อสร้างคีย์</h1>
+        </div>
+        <button class="btn btn-ghost" onclick="openSavedList()">รายการที่สร้าง</button>
+      </div>
 
-    <label for="siteTitle">ชื่อเว็บไซต์ (เอาไว้แสดงในธีม/ประวัติ)</label>
-    <input id="siteTitle" type="text" placeholder="เช่น my-site หรือ gseiamopsiplaq" />
+      <div class="row between" style="margin-top:8px;">
+        <span class="muted">โฆษณา: <strong id="adStatusText">ปิด</strong></span>
+        <label class="pill" style="margin:0;">
+          <input id="adToggle" type="checkbox" onchange="syncAdStatus()" /> เปิดใช้งานโฆษณา
+        </label>
+      </div>
 
-    <label for="fileInput">เลือกไฟล์ HTML</label>
-    <input id="fileInput" type="file" accept=".html,.htm,.txt" />
+      <label>ใส่ลิ้งโฆษณา (อย่างน้อย 1–3 โฆษณา)</label>
+      <input id="ad1" type="text" placeholder="[ใส่ลิ้งโฆษณา] #1 (บังคับ)" />
+      <input id="ad2" type="text" placeholder="[ใส่ลิ้งโฆษณา] #2 (ไม่บังคับ)" style="margin-top:8px;" />
+      <input id="ad3" type="text" placeholder="[ใส่ลิ้งโฆษณา] #3 (ไม่บังคับ)" style="margin-top:8px;" />
 
-    <label for="htmlCode">โค้ดเว็บไซต์ (HTML)</label>
-    <textarea id="htmlCode" placeholder="<h1>สวัสดีโลก</h1><p>เว็บนี้สร้างจาก OMK WEDSITE</p>"></textarea>
+      <label for="keyName">ตั้งชื่อเพื่อสร้างคีย์</label>
+      <input id="keyName" type="text" placeholder="[ตั้งชื่อ]" />
 
-    <button class="btn" onclick="buildSite()">สร้างเว็บไซต์ออนไลน์</button>
-    <div id="errBox" class="err"></div>
+      <label for="customKey">ตั้งคีย์</label>
+      <input id="customKey" type="text" placeholder="[ใส่คีย์]" />
 
-    <div id="resultBox" class="box">
-      <div>ลิงก์เปิดเว็บจริง:</div>
-      <a id="liveLink" class="link" href="#" target="_blank" rel="noopener"></a>
-      <div id="themeLabel" class="badge"></div>
-      <button class="btn btn-copy" onclick="copyLiveLink()">ก๊อปปี้ลิงก์</button>
-    </div>
+      <label for="visitUrl">1 เยี่ยมชมเว็บไซต์</label>
+      <input id="visitUrl" type="text" placeholder="[ใส่ลิ้ง]" />
 
-    <div class="history">
-      <strong>เว็บที่สร้างไว้ในเครื่องนี้</strong>
-      <div id="historyList"></div>
-    </div>
+      <label for="guideUrl">2 ดูวิธีใช้</label>
+      <input id="guideUrl" type="text" placeholder="[ใส่ลิ้ง]" />
+
+      <div class="row between" style="margin-top:14px;">
+        <label for="scriptApi" style="margin:0;">เชื่อม API สคริป (ใส่สคริปเพื่อสร้าง API กับคีย์)</label>
+        <button class="btn btn-ghost" type="button" onclick="generateApiScript()">สร้างสคริป API</button>
+      </div>
+      <textarea id="scriptApi" placeholder="-- วางหรือกด 'สร้างสคริป API' เพื่อผูก API กับคีย์"></textarea>
+
+      <button class="btn btn-ok btn-full" onclick="createKeyWebsite()">สร้างเว็บคีย์</button>
+      <div id="builderErr" class="err"></div>
+
+      <div id="savedPanel" class="step-box" style="display:none;">
+        <strong>เว็บคีย์ที่บันทึกไว้ในเครื่อง</strong>
+        <div id="savedItems" style="margin-top:8px;"></div>
+      </div>
+    </section>
+
+    <!-- 2. LOADING -->
+    <section id="view-loading" class="card view">
+      <div class="brand">OFIRIGO</div>
+      <h1>กำลังสร้างเว็บไซต์คีย์....</h1>
+      <div class="bar"><i id="buildBar"></i></div>
+      <div id="buildLog" class="codebox">กำลังผูกโฆษณาและ API คีย์...</div>
+    </section>
+
+    <!-- 3. CREATED -->
+    <section id="view-created" class="card view">
+      <div class="brand">OFIRIGO</div>
+      <h1>สร้างเว็บไซต์คีย์เสร็จแล้ว</h1>
+      <div class="muted">ลิงก์เว็บคีย์</div>
+      <div id="styledKeyUrl" class="codebox"></div>
+
+      <div class="row" style="margin-top:12px;">
+        <button class="btn btn-ok" onclick="copyStyledUrl()">ก๊อปปี้ลิงก์</button>
+        <button class="btn" onclick="openPreviewKeySite()">เปิดตัวอย่างเว็บไซต์คีย์</button>
+        <button class="btn btn-ghost" onclick="switchView('view-builder')">สร้างใหม่</button>
+      </div>
+    </section>
+
+    <!-- 4. KEY SITE PREVIEW -->
+    <section id="view-preview" class="card view">
+      <div class="row between">
+        <div>
+          <div class="brand">OFIRIGO KEY PORTAL</div>
+          <h1 id="previewTitle">ระบบคีย์</h1>
+        </div>
+        <button class="btn btn-ghost" onclick="switchView('view-builder')">กลับหน้าสร้าง</button>
+      </div>
+
+      <div id="previewAds"></div>
+
+      <button class="btn btn-ok btn-full" onclick="enterGate()">รับคีย์</button>
+    </section>
+
+    <!-- 5. GATE (21+ random words + 1-100 bot check) -->
+    <section id="view-gate" class="card view">
+      <div class="brand">OFIRIGO GATE</div>
+      <div id="gateUrl" class="codebox"></div>
+      <h1 id="gateHeader" style="margin-top:12px;">[S] KEY &lt;-- KEY</h1>
+
+      <div class="step-box">
+        <div class="row between">
+          <strong>1 ไปเยี่ยมเว็บไซต์</strong>
+          <a id="gateVisitLink" href="#" target="_blank" rel="noopener" style="color:var(--accent);">เปิดลิงก์</a>
+        </div>
+      </div>
+
+      <div class="step-box">
+        <div class="row between">
+          <strong>2 ดูวิธีใช้</strong>
+          <a id="gateGuideLink" href="#" target="_blank" rel="noopener" style="color:var(--accent);">เปิดลิงก์</a>
+        </div>
+      </div>
+
+      <div class="step-box">
+        <div class="row between">
+          <strong>3 ยืนยันว่าคุณไม่ใช่บอท</strong>
+          <span id="botStatus" style="color:var(--warn);font-weight:700;">ยังไม่เสร็จ</span>
+        </div>
+        <div class="row" style="margin-top:10px;">
+          <button id="botBtn" class="btn" onclick="runBotCheck()">เริ่มยืนยัน (1 - 100)</button>
+          <span id="botCounter" class="codebox" style="margin:0;padding:8px 12px;">0 / 100</span>
+        </div>
+        <div class="bar"><i id="botBar"></i></div>
+      </div>
+
+      <button id="warpBtn" class="btn btn-ok btn-full" onclick="warpToKey()" disabled style="opacity:.5;">
+        วาบไปลิ้ง
+      </button>
+      <div class="muted" style="margin-top:6px;">ปลายทาง: https://koanqgoremaop/qpamsgo/key</div>
+    </section>
+
+    <!-- 6. FINAL KEY -->
+    <section id="view-key" class="card view">
+      <div class="brand">https://koanqgoremaop/qpamsgo/key</div>
+      <h1>คีย์ของคุณ</h1>
+      <div class="muted">อายุการใช้งาน: <strong>12 ชั่วโมง</strong></div>
+      <div id="finalKeyValue" class="key-out">FREE-XXXX</div>
+      <div id="finalApiPreview" class="codebox"></div>
+      <div class="row" style="margin-top:12px;">
+        <button class="btn btn-ok" onclick="copyFinalKey()">ก๊อปปี้คีย์</button>
+        <button class="btn btn-ghost" onclick="switchView('view-preview')">กลับหน้าหลักคีย์</button>
+      </div>
+    </section>
   </div>
 
   <script>
-    const STORAGE_KEY = "omk_wedsites_history_v1";
+    const STORE_KEY = "ofirigo_key_sites_v1";
+    const WORD_POOL = [
+      "nova","rift","pulse","echo","cipher","apex","volt","drift","onyx","halo",
+      "flux","zenith","arc","kilo","orbit","prism","spark","shard","crest","nexus",
+      "forge","vortex","cobalt","atlas","surge","matrix","flare","delta","quasar","byte"
+    ];
+    let currentConfig = null;
+    let botVerified = false;
+    let generatedFreeKey = "";
 
-    function encodeUtf8Base64(str) {
-      const bytes = new TextEncoder().encode(str);
-      let bin = "";
-      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    function switchView(id) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
     }
 
-    function decodeUtf8Base64(b64) {
-      const norm = b64.replace(/-/g, "+").replace(/_/g, "/");
-      const pad = norm + "=".repeat((4 - (norm.length % 4)) % 4);
-      const bin = atob(pad);
-      const bytes = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      return new TextDecoder().decode(bytes);
+    function syncAdStatus() {
+      const on = document.getElementById("adToggle").checked;
+      document.getElementById("adStatusText").textContent = on ? "เปิด" : "ปิด";
     }
 
-    function renderPublishedSiteIfHash() {
-      const hash = location.hash || "";
-      const match = hash.match(/site=([^&]+)/);
-      if (!match) return false;
-      try {
-        const html = decodeUtf8Base64(decodeURIComponent(match[1]));
-        document.open();
-        document.write(html);
-        document.close();
-        return true;
-      } catch {
-        return false;
+    function normalizeUrl(raw) {
+      const v = String(raw || "").trim();
+      if (!v) return "";
+      if (/^https?:\/\//i.test(v)) return v;
+      return "https://" + v;
+    }
+
+    function randomWords(count) {
+      const out = [];
+      for (let i = 0; i < count; i++) {
+        out.push(WORD_POOL[Math.floor(Math.random() * WORD_POOL.length)]);
       }
+      return out.join("-");
     }
 
-    function showErr(msg) {
-      const el = document.getElementById("errBox");
+    function generateApiScript() {
+      const name = (document.getElementById("keyName").value || "Ofirigo").trim();
+      const key = (document.getElementById("customKey").value || "FREE-KEY").trim();
+      document.getElementById("scriptApi").value =
+`-- Ofirigo API Key Binder (${name})
+local HttpService = game:GetService("HttpService")
+local API_ENDPOINT = "https://koanqgoremaop/qpamsgo/key"
+local CONFIGURED_KEY = "${key.replace(/"/g, "")}"
+
+local function verifyKey(inputKey)
+  if inputKey == CONFIGURED_KEY or string.match(inputKey, "^FREE%-") then
+    return true, "12h valid"
+  end
+  return false, "invalid key"
+end
+return verifyKey`;
+    }
+
+    function showBuilderErr(msg) {
+      const el = document.getElementById("builderErr");
       el.textContent = msg;
       el.style.display = "block";
     }
 
-    document.getElementById("fileInput").addEventListener("change", async (e) => {
-      const f = e.target.files?.[0];
-      if (!f) return;
-      document.getElementById("htmlCode").value = await f.text();
-    });
-
-    function loadHistory() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-      } catch {
-        return [];
-      }
+    function getSavedList() {
+      try { return JSON.parse(localStorage.getItem(STORE_KEY) || "[]"); }
+      catch { return []; }
     }
 
-    function saveHistory(item) {
-      const list = loadHistory().filter((x) => x.url !== item.url);
-      list.unshift(item);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 20)));
-      renderHistory();
+    function saveConfig(cfg) {
+      const list = getSavedList().filter(x => x.id !== cfg.id);
+      list.unshift(cfg);
+      localStorage.setItem(STORE_KEY, JSON.stringify(list.slice(0, 25)));
     }
 
-    function renderHistory() {
-      const wrap = document.getElementById("historyList");
-      const list = loadHistory();
+    function openSavedList() {
+      const panel = document.getElementById("savedPanel");
+      const box = document.getElementById("savedItems");
+      const list = getSavedList();
+      panel.style.display = panel.style.display === "none" ? "block" : "none";
       if (!list.length) {
-        wrap.innerHTML = '<div style="color:#6b7280;margin-top:8px;">ยังไม่มีประวัติ</div>';
+        box.innerHTML = '<div class="muted">ยังไม่มีเว็บคีย์ที่บันทึกไว้</div>';
         return;
       }
-      wrap.innerHTML = list.map((item) => `
-        <div class="history-item">
-          <div>
-            <div><strong>${escapeHtml(item.name)}</strong></div>
-            <a href="${item.url}" target="_blank" rel="noopener">${item.url}</a>
-          </div>
+      box.innerHTML = list.map((item, idx) => `
+        <div class="row between" style="margin-top:8px;padding:8px;background:#0f172a;border-radius:8px;">
+          <div><strong>${escapeHtml(item.name)}</strong> <span class="muted">(${item.adsEnabled ? "โฆษณา:เปิด" : "โฆษณา:ปิด"})</span></div>
+          <button class="btn" style="padding:6px 12px;" onclick="loadSaved(${idx})">เปิด</button>
         </div>
       `).join("");
     }
 
+    function loadSaved(idx) {
+      const item = getSavedList()[idx];
+      if (!item) return;
+      currentConfig = item;
+      renderStyledAndPreview();
+      switchView("view-preview");
+    }
+
     function escapeHtml(s) {
-      return String(s).replace(/[&<>"']/g, (c) => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      return String(s).replace(/[&<>"']/g, c => ({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
       }[c]));
     }
 
-    function buildSite() {
-      document.getElementById("errBox").style.display = "none";
-      const name = (document.getElementById("siteTitle").value || "my-site").trim();
-      const code = document.getElementById("htmlCode").value.trim();
-      if (!code) return showErr("กรุณาเลือกไฟล์ HTML หรือวางโค้ดเว็บไซต์ก่อน");
+    function createKeyWebsite() {
+      document.getElementById("builderErr").style.display = "none";
+      const ads = [
+        normalizeUrl(document.getElementById("ad1").value),
+        normalizeUrl(document.getElementById("ad2").value),
+        normalizeUrl(document.getElementById("ad3").value)
+      ].filter(Boolean);
 
-      const encoded = encodeUtf8Base64(code);
-      if (encoded.length > 60000) {
-        return showErr("โค้ดยาวเกินไปสำหรับลิงก์แชร์ ให้ย่อโค้ดหรืออัปขึ้นโฮสต์ไฟล์แทน");
-      }
+      const name = document.getElementById("keyName").value.trim();
+      const customKey = document.getElementById("customKey").value.trim();
+      const visitUrl = normalizeUrl(document.getElementById("visitUrl").value);
+      const guideUrl = normalizeUrl(document.getElementById("guideUrl").value);
+      const scriptApi = document.getElementById("scriptApi").value.trim();
+      const adsEnabled = document.getElementById("adToggle").checked;
 
-      const base = `${location.origin}${location.pathname}`;
-      const liveUrl = `${base}#site=${encoded}`;
+      if (ads.length < 1) return showBuilderErr("กรุณาใส่ลิ้งโฆษณาอย่างน้อย 1 ลิ้ง (สูงสุด 3)");
+      if (!name) return showBuilderErr("กรุณาตั้งชื่อเพื่อสร้างคีย์");
+      if (!customKey) return showBuilderErr("กรุณาตั้งคีย์");
+      if (!visitUrl || !guideUrl) return showBuilderErr("กรุณาใส่ลิ้ง 1 เยี่ยมชมเว็บไซต์ และ 2 ดูวิธีใช้");
 
-      const linkEl = document.getElementById("liveLink");
-      linkEl.href = liveUrl;
-      linkEl.textContent = liveUrl;
-      document.getElementById("themeLabel").textContent = `ป้ายชื่อธีม: https://${name.replace(/\s+/g, "-")}`;
-      document.getElementById("resultBox").classList.add("show");
+      const safeSlug = name.toLowerCase().replace(/[^a-z0-9ก-๙_-]+/gi, "-");
+      currentConfig = {
+        id: Date.now().toString(36),
+        name,
+        slug: safeSlug,
+        adsEnabled,
+        ads,
+        customKey,
+        visitUrl,
+        guideUrl,
+        scriptApi,
+        styledUrl: `https://Ofirigoand%ka#q/19/10H#qnak>key+m;*qorEiy"aek/dhJ*/an15d-(${safeSlug})-webk∆×se%lect`
+      };
 
-      saveHistory({ name, url: liveUrl });
+      saveConfig(currentConfig);
+      switchView("view-loading");
+
+      const bar = document.getElementById("buildBar");
+      const log = document.getElementById("buildLog");
+      let p = 0;
+      const timer = setInterval(() => {
+        p += 5;
+        bar.style.width = p + "%";
+        log.textContent = p < 50
+          ? "กำลังสร้างเว็บไซต์คีย์.... เชื่อมโฆษณา"
+          : "กำลังสร้างเว็บไซต์คีย์.... ผูก API และคีย์";
+        if (p >= 100) {
+          clearInterval(timer);
+          renderStyledAndPreview();
+          switchView("view-created");
+        }
+      }, 60);
     }
 
-    async function copyLiveLink() {
-      const url = document.getElementById("liveLink").href;
-      if (!url || url === "#") return;
-      try {
-        await navigator.clipboard.writeText(url);
-      } catch {
+    function renderStyledAndPreview() {
+      if (!currentConfig) return;
+      document.getElementById("styledKeyUrl").textContent = currentConfig.styledUrl;
+      document.getElementById("previewTitle").textContent = `ระบบคีย์ (${currentConfig.name})`;
+
+      const adsWrap = document.getElementById("previewAds");
+      if (!currentConfig.adsEnabled) {
+        adsWrap.innerHTML = `<div class="step-box muted">โฆษณาถูกตั้งเป็น: ปิด (บันทึกไว้ ${currentConfig.ads.length} ลิ้ง)</div>`;
+      } else {
+        adsWrap.innerHTML = currentConfig.ads.map((url, i) => `
+          <div class="ad-card">
+            <div>
+              <div class="muted">โฆษณา #${i + 1}</div>
+              <a href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(url)}</a>
+            </div>
+            <span class="pill">AD</span>
+          </div>
+        `).join("");
+      }
+    }
+
+    function copyStyledUrl() {
+      if (!currentConfig) return;
+      copyText(currentConfig.styledUrl);
+    }
+
+    function openPreviewKeySite() {
+      renderStyledAndPreview();
+      switchView("view-preview");
+    }
+
+    function enterGate() {
+      if (!currentConfig) return;
+      botVerified = false;
+      document.getElementById("botStatus").textContent = "ยังไม่เสร็จ";
+      document.getElementById("botStatus").style.color = "var(--warn)";
+      document.getElementById("botCounter").textContent = "0 / 100";
+      document.getElementById("botBar").style.width = "0%";
+      document.getElementById("botBtn").disabled = false;
+
+      const warp = document.getElementById("warpBtn");
+      warp.disabled = true;
+      warp.style.opacity = ".5";
+
+      const words21Plus = randomWords(24);
+      document.getElementById("gateUrl").textContent =
+        `https://inkasluam10296a1%/₭0/¢%\\1(${words21Plus})`;
+      document.getElementById("gateHeader").textContent =
+        `[S] ${currentConfig.name} <-- KEY`;
+
+      const vLink = document.getElementById("gateVisitLink");
+      vLink.href = currentConfig.visitUrl;
+      vLink.textContent = currentConfig.visitUrl;
+
+      const gLink = document.getElementById("gateGuideLink");
+      gLink.href = currentConfig.guideUrl;
+      gLink.textContent = currentConfig.guideUrl;
+
+      switchView("view-gate");
+    }
+
+    function runBotCheck() {
+      const btn = document.getElementById("botBtn");
+      const counter = document.getElementById("botCounter");
+      const bar = document.getElementById("botBar");
+      const status = document.getElementById("botStatus");
+      btn.disabled = true;
+
+      let n = 0;
+      const timer = setInterval(() => {
+        n += 2;
+        counter.textContent = `${n} / 100`;
+        bar.style.width = `${n}%`;
+        if (n >= 100) {
+          clearInterval(timer);
+          botVerified = true;
+          status.textContent = "เสร็จแล้ว!";
+          status.style.color = "var(--ok)";
+          const warp = document.getElementById("warpBtn");
+          warp.disabled = false;
+          warp.style.opacity = "1";
+        }
+      }, 30);
+    }
+
+    function warpToKey() {
+      if (!botVerified || !currentConfig) return;
+      const randCode = Math.random().toString(36).slice(2, 10).toUpperCase();
+      generatedFreeKey = `FREE-${randCode}`;
+      document.getElementById("finalKeyValue").textContent = generatedFreeKey;
+      document.getElementById("finalApiPreview").textContent =
+        currentConfig.scriptApi || `Key Bound: ${currentConfig.customKey}`;
+      switchView("view-key");
+    }
+
+    function copyFinalKey() {
+      if (generatedFreeKey) copyText(generatedFreeKey);
+    }
+
+    async function copyText(text) {
+      try { await navigator.clipboard.writeText(text); }
+      catch {
         const t = document.createElement("textarea");
-        t.value = url;
+        t.value = text;
         document.body.appendChild(t);
         t.select();
         document.execCommand("copy");
         t.remove();
       }
-    }
-
-    if (!renderPublishedSiteIfHash()) {
-      renderHistory();
     }
   </script>
 </body>
