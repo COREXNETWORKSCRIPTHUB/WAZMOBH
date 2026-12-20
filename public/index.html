@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OMK WEDSITE</title>
+  <title>OMK WEDSITE — สร้างเว็บไซต์</title>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
@@ -17,7 +17,7 @@
     }
     .card {
       width: 100%;
-      max-width: 580px;
+      max-width: 680px;
       background: #111827;
       border: 1px solid #1f2937;
       border-radius: 16px;
@@ -32,26 +32,8 @@
       margin-bottom: 6px;
     }
     h1 { margin: 0 0 16px; font-size: 24px; }
-    .step { display: none; }
-    .step.active { display: block; }
-    label { display: block; font-size: 13px; color: #9ca3af; margin: 12px 0 6px; }
-    .url-box {
-      display: flex;
-      align-items: center;
-      background: #030712;
-      border: 1px solid #374151;
-      border-radius: 10px;
-      overflow: hidden;
-    }
-    .url-prefix {
-      padding: 12px;
-      background: #0f172a;
-      color: #9ca3af;
-      border-right: 1px solid #1f2937;
-      font-size: 14px;
-      white-space: nowrap;
-    }
-    input[type="text"], input[type="password"], textarea {
+    label { display: block; font-size: 13px; color: #9ca3af; margin: 14px 0 6px; }
+    input[type="text"], input[type="file"], textarea {
       width: 100%;
       background: #030712;
       color: #f9fafb;
@@ -60,13 +42,11 @@
       padding: 12px;
       font-size: 14px;
     }
-    .url-box input { border: 0; border-radius: 0; }
     textarea {
-      min-height: 160px;
+      min-height: 200px;
       resize: vertical;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
-    .divider { height: 1px; background: #1f2937; margin: 18px 0; }
     .btn {
       width: 100%;
       margin-top: 14px;
@@ -80,33 +60,50 @@
       cursor: pointer;
     }
     .btn:hover { background: #1d4ed8; }
-    .btn-secondary { background: #374151; margin-top: 10px; }
-    .btn-secondary:hover { background: #4b5563; }
-    .status { font-size: 19px; font-weight: 800; margin-bottom: 8px; }
-    .counter { font-size: 36px; font-weight: 900; color: #38bdf8; margin: 8px 0 12px; }
-    .log {
+    .btn-copy { background: #059669; }
+    .btn-copy:hover { background: #047857; }
+    .box {
+      margin-top: 16px;
       background: #030712;
       border: 1px solid #1f2937;
-      border-radius: 10px;
-      padding: 12px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 13px;
-      color: #a7f3d0;
-      white-space: pre-line;
+      border-radius: 12px;
+      padding: 14px;
+      display: none;
     }
-    .result-link {
+    .box.show { display: block; }
+    .link {
       display: block;
-      margin-top: 10px;
-      padding: 12px;
-      background: #030712;
-      border: 1px solid #10b981;
-      border-radius: 10px;
       color: #34d399;
       text-decoration: none;
       word-break: break-all;
       font-weight: 600;
+      margin-top: 6px;
     }
-    .error {
+    .badge {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 12px;
+      color: #93c5fd;
+    }
+    .history {
+      margin-top: 20px;
+      border-top: 1px solid #1f2937;
+      padding-top: 14px;
+    }
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #030712;
+      border: 1px solid #1f2937;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+    .history-item a { color: #38bdf8; text-decoration: none; word-break: break-all; }
+    .err {
       margin-top: 12px;
       padding: 10px 12px;
       border-radius: 10px;
@@ -119,180 +116,159 @@
   </style>
 </head>
 <body>
-  <div class="card">
+  <div id="builder" class="card">
     <div class="brand">OMK WEDSITE</div>
+    <h1>สร้างเว็บไซต์</h1>
 
-    <section id="step1" class="step active">
-      <h1>สร้างเว็บไซต์</h1>
-      <label for="siteName">ตั้งชื่อลิ้ง</label>
-      <div class="url-box">
-        <span class="url-prefix">https://</span>
-        <input id="siteName" type="text" placeholder="กรุณาใส่ชื่อ เช่น stemopewtaszrunrbocx-com" />
-      </div>
+    <label for="siteTitle">ชื่อเว็บไซต์ (เอาไว้แสดงในธีม/ประวัติ)</label>
+    <input id="siteTitle" type="text" placeholder="เช่น my-site หรือ gseiamopsiplaq" />
 
-      <label for="publishKey">รหัสยืนยัน (ถ้าตั้ง PUBLISH_KEY บน Render)</label>
-      <input id="publishKey" type="password" placeholder="เว้นว่างได้ถ้าไม่ได้ตั้ง" />
+    <label for="fileInput">เลือกไฟล์ HTML</label>
+    <input id="fileInput" type="file" accept=".html,.htm,.txt" />
 
-      <button class="btn" onclick="goStep2()">หน้าถัดไป</button>
-      <div id="err1" class="error"></div>
-    </section>
+    <label for="htmlCode">โค้ดเว็บไซต์ (HTML)</label>
+    <textarea id="htmlCode" placeholder="<h1>สวัสดีโลก</h1><p>เว็บนี้สร้างจาก OMK WEDSITE</p>"></textarea>
 
-    <section id="step2" class="step">
-      <h1>ใส่ไฟล์เว็บ &amp; โค้ดเว็บ</h1>
-      <label for="fileInput">ใส่ ไฟล์เว็บ (เลือกไฟล์)</label>
-      <input id="fileInput" type="file" accept=".html,.htm,.txt" />
+    <button class="btn" onclick="buildSite()">สร้างเว็บไซต์ออนไลน์</button>
+    <div id="errBox" class="err"></div>
 
-      <div class="divider"></div>
+    <div id="resultBox" class="box">
+      <div>ลิงก์เปิดเว็บจริง:</div>
+      <a id="liveLink" class="link" href="#" target="_blank" rel="noopener"></a>
+      <div id="themeLabel" class="badge"></div>
+      <button class="btn btn-copy" onclick="copyLiveLink()">ก๊อปปี้ลิงก์</button>
+    </div>
 
-      <label for="codeInput">&lt;-- โค้ดเว็บไซต์</label>
-      <textarea id="codeInput" placeholder="วางโค้ด HTML เว็บไซต์ที่นี่..."></textarea>
-
-      <button class="btn" onclick="startCreate()">ยืนยัน</button>
-      <button class="btn btn-secondary" onclick="showStep('step1')">ย้อนกลับ</button>
-      <div id="err2" class="error"></div>
-    </section>
-
-    <section id="step3" class="step">
-      <div class="status">กำลังทำเว็บไซต์....</div>
-      <div class="counter" id="counter">1 / 1000</div>
-      <div class="log" id="logBox">กำลังรันไฟล์...</div>
-    </section>
-
-    <section id="step4" class="step">
-      <h1>เสร็จแล้ว</h1>
-      <div>ลิ้ง:</div>
-      <a id="finalLink" class="result-link" href="#" target="_blank" rel="noopener"></a>
-      <button class="btn" onclick="copyLink()">ก๊อปปี้ลิ้ง</button>
-      <button class="btn btn-secondary" onclick="resetForm()">สร้างเว็บไซต์ใหม่</button>
-    </section>
+    <div class="history">
+      <strong>เว็บที่สร้างไว้ในเครื่องนี้</strong>
+      <div id="historyList"></div>
+    </div>
   </div>
 
   <script>
-    let siteSlug = "";
-    let publishKey = "";
-    let latestUrl = "";
+    const STORAGE_KEY = "omk_wedsites_history_v1";
 
-    function showStep(id) {
-      document.querySelectorAll(".step").forEach((el) => el.classList.remove("active"));
-      document.getElementById(id).classList.add("active");
+    function encodeUtf8Base64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
     }
 
-    function showError(id, msg) {
-      const el = document.getElementById(id);
+    function decodeUtf8Base64(b64) {
+      const norm = b64.replace(/-/g, "+").replace(/_/g, "/");
+      const pad = norm + "=".repeat((4 - (norm.length % 4)) % 4);
+      const bin = atob(pad);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    }
+
+    function renderPublishedSiteIfHash() {
+      const hash = location.hash || "";
+      const match = hash.match(/site=([^&]+)/);
+      if (!match) return false;
+      try {
+        const html = decodeUtf8Base64(decodeURIComponent(match[1]));
+        document.open();
+        document.write(html);
+        document.close();
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    function showErr(msg) {
+      const el = document.getElementById("errBox");
       el.textContent = msg;
       el.style.display = "block";
     }
 
-    function clearErrors() {
-      ["err1", "err2"].forEach((id) => {
-        const el = document.getElementById(id);
-        el.textContent = "";
-        el.style.display = "none";
-      });
-    }
-
-    function cleanSlug(raw) {
-      return String(raw || "")
-        .trim()
-        .toLowerCase()
-        .replace(/^https?:\/\//, "")
-        .replace(/[^a-z0-9-]/g, "-")
-        .replace(/-+/g, "-")
-        .replace(/^-|-$/g, "");
-    }
-
-    function goStep2() {
-      clearErrors();
-      siteSlug = cleanSlug(document.getElementById("siteName").value);
-      if (!siteSlug) return showError("err1", "กรุณาใส่ชื่อลิงก์ก่อน");
-      publishKey = document.getElementById("publishKey").value.trim();
-      showStep("step2");
-    }
-
     document.getElementById("fileInput").addEventListener("change", async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      document.getElementById("codeInput").value = await file.text();
+      const f = e.target.files?.[0];
+      if (!f) return;
+      document.getElementById("htmlCode").value = await f.text();
     });
 
-    function runCounter() {
-      return new Promise((resolve) => {
-        const counterEl = document.getElementById("counter");
-        const logEl = document.getElementById("logBox");
-        let i = 1;
-        const total = 1000;
-        const step = 20;
-
-        const timer = setInterval(() => {
-          i = Math.min(total, i + step);
-          counterEl.textContent = `${i} / ${total}`;
-          logEl.textContent =
-            i < 500
-              ? "กำลังรันไฟล์..."
-              : "กำลังรันไฟล์...\nกำลังรันโค้ด";
-          if (i >= total) {
-            clearInterval(timer);
-            resolve();
-          }
-        }, 40);
-      });
-    }
-
-    async function startCreate() {
-      clearErrors();
-      const html = document.getElementById("codeInput").value;
-      if (!html.trim()) return showError("err2", "กรุณาเลือกไฟล์เว็บหรือวางโค้ดเว็บก่อน");
-
-      showStep("step3");
-      const headers = { "Content-Type": "application/json" };
-      if (publishKey) headers["x-publish-key"] = publishKey;
-
-      const [res] = await Promise.all([
-        fetch("/api/create", {
-          method: "POST",
-          headers,
-          body: JSON.stringify({ name: siteSlug, html })
-        }),
-        runCounter()
-      ]);
-
-      const data = await res.json();
-      if (!res.ok || !data.ok) {
-        showStep("step2");
-        return showError("err2", data.error || "สร้างไม่สำเร็จ");
-      }
-
-      latestUrl = data.url;
-      const finalLink = document.getElementById("finalLink");
-      finalLink.textContent = latestUrl;
-      finalLink.href = latestUrl;
-
-      showStep("step4");
-    }
-
-    async function copyLink() {
-      if (!latestUrl) return;
+    function loadHistory() {
       try {
-        await navigator.clipboard.writeText(latestUrl);
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
       } catch {
-        const tmp = document.createElement("textarea");
-        tmp.value = latestUrl;
-        document.body.appendChild(tmp);
-        tmp.select();
-        document.execCommand("copy");
-        tmp.remove();
+        return [];
       }
     }
 
-    function resetForm() {
-      clearErrors();
-      latestUrl = "";
-      document.getElementById("siteName").value = "";
-      document.getElementById("fileInput").value = "";
-      document.getElementById("codeInput").value = "";
-      document.getElementById("counter").textContent = "1 / 1000";
-      document.getElementById("logBox").textContent = "กำลังรันไฟล์...";
-      showStep("step1");
+    function saveHistory(item) {
+      const list = loadHistory().filter((x) => x.url !== item.url);
+      list.unshift(item);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 20)));
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const wrap = document.getElementById("historyList");
+      const list = loadHistory();
+      if (!list.length) {
+        wrap.innerHTML = '<div style="color:#6b7280;margin-top:8px;">ยังไม่มีประวัติ</div>';
+        return;
+      }
+      wrap.innerHTML = list.map((item) => `
+        <div class="history-item">
+          <div>
+            <div><strong>${escapeHtml(item.name)}</strong></div>
+            <a href="${item.url}" target="_blank" rel="noopener">${item.url}</a>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    function buildSite() {
+      document.getElementById("errBox").style.display = "none";
+      const name = (document.getElementById("siteTitle").value || "my-site").trim();
+      const code = document.getElementById("htmlCode").value.trim();
+      if (!code) return showErr("กรุณาเลือกไฟล์ HTML หรือวางโค้ดเว็บไซต์ก่อน");
+
+      const encoded = encodeUtf8Base64(code);
+      if (encoded.length > 60000) {
+        return showErr("โค้ดยาวเกินไปสำหรับลิงก์แชร์ ให้ย่อโค้ดหรืออัปขึ้นโฮสต์ไฟล์แทน");
+      }
+
+      const base = `${location.origin}${location.pathname}`;
+      const liveUrl = `${base}#site=${encoded}`;
+
+      const linkEl = document.getElementById("liveLink");
+      linkEl.href = liveUrl;
+      linkEl.textContent = liveUrl;
+      document.getElementById("themeLabel").textContent = `ป้ายชื่อธีม: https://${name.replace(/\s+/g, "-")}`;
+      document.getElementById("resultBox").classList.add("show");
+
+      saveHistory({ name, url: liveUrl });
+    }
+
+    async function copyLiveLink() {
+      const url = document.getElementById("liveLink").href;
+      if (!url || url === "#") return;
+      try {
+        await navigator.clipboard.writeText(url);
+      } catch {
+        const t = document.createElement("textarea");
+        t.value = url;
+        document.body.appendChild(t);
+        t.select();
+        document.execCommand("copy");
+        t.remove();
+      }
+    }
+
+    if (!renderPublishedSiteIfHash()) {
+      renderHistory();
     }
   </script>
 </body>
